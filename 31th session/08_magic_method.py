@@ -1,0 +1,46 @@
+class Book:
+    def __init__(self,title,author,no_pages):  # magic method
+        self.title=title
+        self.author=author
+        self.no_pages=no_pages
+
+    def __str__(self):   # we can return the strimng representation of the object when we print it directly to the console
+        return f"  '{self.title}' by {self.author}"
+
+
+    def __eq__(self,other):# used to compare two objects  # other is the second object we are comparing it to
+        return self.title == other.title and self.author == other.author #  it will give a Boolean value
+
+    def __lt__(self,other):
+        return self.no_pages < other.no_pages  # give boolean value in this case if 1st book on comparision is less than the other 2nd one it will give true else false
+#       agr book_4 is less than book_1 is will give true
+    
+    def __gt__(self,other):
+        return self.no_pages > other.no_pages
+
+
+    def __add__(self,other):
+        return f"{self.no_pages + other.no_pages} pages"
+
+    def __sub__(self,other):
+        return f"{self.no_pages - other.no_pages} pages"
+
+
+book_1 = Book("The Hobbit" , "J.R.R Tolkein" , 333)
+book_2 = Book("Harry Potter and the Half Blood Prince" , "J.K Rowling" , 275)
+book_3 = Book("Crime and Punishment" , "Fyodor Dostoevsky" , 465)
+book_4 = Book("The Hobbit" , "J.R.R Tolkein" , 333)
+book_5 = Book("The Hobbit" , "J.R.R Tolkein" , 300)
+
+
+
+
+print(book_1 + book_2)
+print(book_1 - book_2)
+
+
+
+# Now to search keyword in another object 
+
+
+print("harry" in book_1)  # o/p is --> TypeError: argument of type 'Book' is not iterable

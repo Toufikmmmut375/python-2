@@ -1,0 +1,9 @@
+name = input("what is your name : ")
+print(f"hello {name}") # this is used after the userhas put the input
+age = input("what is your age : ")
+print(f"you are {age} years old ")
+age = int(age)
+age = age + 1
+print(f"you will be {age} years old next year")
+
+
